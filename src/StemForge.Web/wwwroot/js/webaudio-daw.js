@@ -450,7 +450,7 @@ class StemForgeDawApp {
 
       if (this.selCountInPickup) {
 
-        this.selCountInPickup.style.display = (this.chkCountIn && this.chkCountIn.checked) ? "inline-block" : "none";
+        this.selCountInPickup.disabled = !(this.chkCountIn && this.chkCountIn.checked);
 
       }
 
@@ -1739,9 +1739,11 @@ class StemForgeDawApp {
 
 
 
-    document.getElementById("nullCancellationBadge").textContent =
-
-      `Null 誤差: ${jobResult.nullTestCancellationDbFs} dBFS`;
+    const nullEl = document.getElementById("nullCancellationBadge");
+    if (nullEl) {
+      nullEl.textContent = `Null: ${jobResult.nullTestCancellationDbFs}dB`;
+      nullEl.title = `所有分軌相加與原曲的最大相位誤差: ${jobResult.nullTestCancellationDbFs} dBFS`;
+    }
 
 
 
@@ -1821,7 +1823,7 @@ class StemForgeDawApp {
 
     if (this.detectedKeyBadge) {
 
-      this.detectedKeyBadge.innerHTML = `原調: ${detectedKeyDisplay} ▾ <span style="font-size: 10px; color: #38bdf8;">[點擊修改]</span>`;
+      this.detectedKeyBadge.textContent = `原: ${this.formatShortKeyDisplay(detectedKey, detectedKeyDisplay)} ▾`; this.detectedKeyBadge.title = `原調: ${detectedKeyDisplay}（點擊修改）`;
 
     }
 
@@ -1922,7 +1924,7 @@ class StemForgeDawApp {
 
     if (this.detectedBpmBadge) {
 
-      this.detectedBpmBadge.innerHTML = `原速: ${bpmVal} BPM <span style="font-size: 10px; color: #34d399;">[點擊修改]</span>`;
+      this.detectedBpmBadge.textContent = `原: ${bpmVal} ▾`; this.detectedBpmBadge.title = `原速: ${bpmVal} BPM（點擊手動修改）`;
 
     }
 
@@ -4470,7 +4472,7 @@ class StemForgeDawApp {
 
     this.isPlaying = true;
 
-    this.btnPlayPause.textContent = "⏸ 暫停 (Pause)";
+    this.btnPlayPause.textContent = "⏸ 暫停";
 
     this.btnPlayPause.classList.add("playing");
 
@@ -4504,7 +4506,7 @@ class StemForgeDawApp {
 
     this.isPlaying = false;
 
-    this.btnPlayPause.textContent = "▶ 播放 (Play)";
+    this.btnPlayPause.textContent = "▶ 播放";
 
     this.btnPlayPause.classList.remove("playing");
 
@@ -4522,7 +4524,7 @@ class StemForgeDawApp {
 
     this.pauseOffsetSec = 0;
 
-    this.btnPlayPause.textContent = "▶ 播放 (Play)";
+    this.btnPlayPause.textContent = "▶ 播放";
 
     this.btnPlayPause.classList.remove("playing");
 
@@ -4706,7 +4708,7 @@ class StemForgeDawApp {
 
       this.btnExportSelectedZip.disabled = !hasActiveJob;
 
-      this.btnExportSelectedZip.innerHTML = `📥 下載已勾選分軌 ZIP (<span id="selectedTracksCountText">${count}</span>)`;
+      this.btnExportSelectedZip.innerHTML = `📥 已選 ZIP (<span id="selectedTracksCountText">${count}</span>)`;
 
       this.selectedTracksCountText = document.getElementById("selectedTracksCountText");
 
@@ -4714,13 +4716,13 @@ class StemForgeDawApp {
 
     const hasCountIn = this.chkCountIn && this.chkCountIn.checked;
 
-    const countInLabel = hasCountIn ? " + 預拍" : "";
+    const countInLabel = hasCountIn ? "+預" : "";
 
     if (this.btnExportMixdownWav) {
 
       this.btnExportMixdownWav.disabled = !hasActiveJob;
 
-      this.btnExportMixdownWav.innerHTML = `🎚️ 合併匯出 WAV (<span id="mixdownWavCountText">${count} 軌${countInLabel}</span>)`;
+      this.btnExportMixdownWav.innerHTML = `🎚️ WAV (<span id="mixdownWavCountText">${count}${countInLabel}</span>)`; this.btnExportMixdownWav.title = `將已勾選的 ${count} 軌${hasCountIn ? "（含預拍1小節）" : ""}合併匯出為無損 WAV`;
 
       this.mixdownWavCountText = document.getElementById("mixdownWavCountText");
 
@@ -4730,7 +4732,7 @@ class StemForgeDawApp {
 
       this.btnExportMixdownMp3.disabled = !hasActiveJob;
 
-      this.btnExportMixdownMp3.innerHTML = `🎵 合併匯出 MP3 (<span id="mixdownMp3CountText">${count} 軌${countInLabel}</span>)`;
+      this.btnExportMixdownMp3.innerHTML = `🎵 MP3 (<span id="mixdownMp3CountText">${count}${countInLabel}</span>)`; this.btnExportMixdownMp3.title = `將已勾選的 ${count} 軌${hasCountIn ? "（含預拍1小節）" : ""}合併匯出為 320kbps MP3`;
 
       this.mixdownMp3CountText = document.getElementById("mixdownMp3CountText");
 
@@ -5268,7 +5270,7 @@ class StemForgeDawApp {
 
     if (this.detectedKeyBadge) {
 
-      this.detectedKeyBadge.innerHTML = `原調: ${displayName} ▾ <span style="font-size: 10px; color: #38bdf8;">[點擊修改]</span>`;
+      this.detectedKeyBadge.textContent = `原: ${this.formatShortKeyDisplay(key, displayName)} ▾`; this.detectedKeyBadge.title = `原調: ${displayName}（點擊修改）`;
 
     }
 
@@ -5344,13 +5346,13 @@ class StemForgeDawApp {
 
     if (this.detectedBpmBadge) {
 
-      this.detectedBpmBadge.innerHTML = `原速: ${roundedBpm} BPM <span style="font-size: 10px; color: #34d399;">[點擊修改]</span>`;
+      this.detectedBpmBadge.textContent = `原: ${roundedBpm} ▾`; this.detectedBpmBadge.title = `原速: ${roundedBpm} BPM（點擊手動修改）`;
 
     }
 
     if (this.targetBpmBadge) {
 
-      this.targetBpmBadge.textContent = "目標: 原速";
+      this.targetBpmBadge.textContent = "原速";
 
     }
 
@@ -5416,14 +5418,14 @@ class StemForgeDawApp {
       this.tempoSlider.value = targetBpm;
     }
     if (this.tempoValueLabel) {
-      this.tempoValueLabel.textContent = targetBpm + " BPM";
+      this.tempoValueLabel.textContent = targetBpm + "BPM";
     }
     if (this.targetBpmBadge) {
       const ratio = targetBpm / origBpm;
       const isReset = Math.abs(ratio - 1.0) < 0.005;
       const pctDelta = Math.round((ratio - 1.0) * 100);
       const signText = pctDelta > 0 ? "+" + pctDelta + "%" : pctDelta + "%";
-      this.targetBpmBadge.textContent = isReset ? "目標: 原速" : "目標: " + targetBpm + " BPM (" + signText + ")";
+      this.targetBpmBadge.textContent = isReset ? "原速" : signText; this.targetBpmBadge.title = isReset ? "目標: 原速" : `目標: ${targetBpm} BPM (${signText})`;
     }
 
     // 即拉即生效：若當前播放中且開啟節拍器，立即切換為滑桿新拍速
@@ -5456,7 +5458,7 @@ class StemForgeDawApp {
 
     if (this.pitchValueLabel) {
 
-      this.pitchValueLabel.textContent = val === 0 ? "0 半音" : `${val > 0 ? "+" + val : val} 半音`;
+      this.pitchValueLabel.textContent = val === 0 ? "0半" : `${val > 0 ? "+" + val : val}半`; this.pitchValueLabel.title = val === 0 ? "0 半音 (原調)" : `${val > 0 ? "+" + val : val} 半音`;
 
     }
 
@@ -5464,13 +5466,37 @@ class StemForgeDawApp {
 
       const orig = this.currentJob.detectedKey || "C Major";
 
-      this.targetKeyBadge.textContent = val === 0 ? "目標: 原調 (0)" : `目標: ${this.calcTransposedKey(orig, val)}`;
+      this.targetKeyBadge.textContent = val === 0 ? "原調" : this.formatShortTransposedKey(orig, val); this.targetKeyBadge.title = val === 0 ? "目標: 原調 (0 半音)" : `目標: ${this.calcTransposedKey(orig, val)}`;
 
     }
 
   }
 
 
+
+  formatShortKeyDisplay(keyStr, fallbackDisplay = "") {
+    const raw = (keyStr || fallbackDisplay || "").trim();
+    if (!raw) return "--";
+    const m = raw.match(/^([A-G][#b]?)\s+(Major|Minor)/i);
+    if (m) {
+      const enharmonic = { "D#": "Eb", "A#": "Bb", "G#": "Ab", "C#": "C#", "F#": "F#" };
+      const root = enharmonic[m[1]] || m[1];
+      const modeZh = m[2].toLowerCase() === "minor" ? "小" : "大";
+      return `${root}${modeZh}`;
+    }
+    return raw.replace(/\s*\([^)]*\)/g, "").replace(/大調/g, "大").replace(/小調/g, "小").trim();
+  }
+
+  formatShortTransposedKey(origKey, semitones) {
+    const pitches = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const shortPitches = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    const parts = (origKey || "C Major").split(" ");
+    const idx = pitches.findIndex((p) => p.toLowerCase() === (parts[0] || "C").toLowerCase());
+    if (idx < 0) return origKey || "原調";
+    const newIdx = ((idx + semitones) % 12 + 12) % 12;
+    const modeZh = (parts[1] || "").toLowerCase() === "minor" ? "小調" : "大調";
+    return `${shortPitches[newIdx]}${modeZh}`;
+  }
 
   calcTransposedKey(origKey, semitones) {
 
@@ -5644,7 +5670,7 @@ class StemForgeDawApp {
 
       this.btnApplyPitch.disabled = true;
 
-      this.btnApplyPitch.textContent = "⏳ 變調中...";
+      this.btnApplyPitch.textContent = "⏳ 處理";
 
     }
 
@@ -5698,11 +5724,13 @@ class StemForgeDawApp {
 
       if (this.targetKeyBadge) {
 
+        const origKeyForTarget = this.currentJob?.detectedKey || this.detectedKey || "C Major";
         this.targetKeyBadge.textContent = semitones === 0
-
+          ? "原調"
+          : this.formatShortTransposedKey(origKeyForTarget, semitones);
+        this.targetKeyBadge.title = semitones === 0
           ? "目標: 原調 (0)"
-
-          : `目標: ${this.calcTargetKeyName(this.detectedKey || "C", semitones)} (${signText})`;
+          : `目標: ${this.calcTargetKeyName(origKeyForTarget, semitones)} (${signText})`;
 
       }
 
@@ -5797,7 +5825,7 @@ class StemForgeDawApp {
 
         this.btnApplyPitch.disabled = false;
 
-        this.btnApplyPitch.textContent = "⚡ 套用變調";
+        this.btnApplyPitch.textContent = "⚡套用";
 
       }
 
@@ -5859,7 +5887,7 @@ class StemForgeDawApp {
 
       this.btnApplyTempo.disabled = true;
 
-      this.btnApplyTempo.textContent = "⏳ 變速中...";
+      this.btnApplyTempo.textContent = "⏳ 處理";
 
     }
 
@@ -5933,7 +5961,7 @@ class StemForgeDawApp {
 
       if (this.targetBpmBadge) {
 
-        this.targetBpmBadge.textContent = isReset ? "目標: 原速" : `目標: ${targetBpm} BPM (${signText})`;
+        this.targetBpmBadge.textContent = isReset ? "原速" : signText; this.targetBpmBadge.title = isReset ? "目標: 原速" : `目標: ${targetBpm} BPM (${signText})`;
 
       }
 
@@ -6050,7 +6078,7 @@ class StemForgeDawApp {
 
         this.btnApplyTempo.disabled = false;
 
-        this.btnApplyTempo.textContent = "⚡ 套用新拍速";
+        this.btnApplyTempo.textContent = "⚡套用";
 
       }
 
@@ -8526,7 +8554,7 @@ class StemForgeDawApp {
 
     if (this.btnResetTrim) {
 
-      this.btnResetTrim.style.display = this.leadTrimSec > 0 ? "inline-block" : "none";
+      this.btnResetTrim.disabled = !(this.leadTrimSec > 0);
 
     }
 
@@ -8534,7 +8562,7 @@ class StemForgeDawApp {
 
       if (this.leadTrimSec > 0) {
 
-        this.btnAutoTrimSilence.innerHTML = `⚡ 已切齊開頭 (-${this.leadTrimSec.toFixed(2)}s)`;
+        this.btnAutoTrimSilence.innerHTML = `⚡-${this.leadTrimSec.toFixed(2)}s`; this.btnAutoTrimSilence.title = `已切齊開頭靜音 (-${this.leadTrimSec.toFixed(2)}s)，點擊可重新微調`;
 
         this.btnAutoTrimSilence.style.borderColor = "#10b981";
 
@@ -8544,7 +8572,7 @@ class StemForgeDawApp {
 
       } else {
 
-        this.btnAutoTrimSilence.innerHTML = `⚡ 自動切齊開頭`;
+        this.btnAutoTrimSilence.innerHTML = `⚡切齊開頭`; this.btnAutoTrimSilence.title = "AI 自動偵測開頭無音訊靜音，智慧對齊第 1 拍";
 
         this.btnAutoTrimSilence.style.borderColor = "";
 
@@ -9183,6 +9211,33 @@ class StemForgeDawApp {
 window.addEventListener("DOMContentLoaded", () => {
 
   window.stemForgeApp = new StemForgeDawApp();
+
+  // 左側面板一鍵收合/展開（筆電獲得最大混音寬度）
+  const btnToggleSidebar = document.getElementById("btnToggleSidebar");
+  const wsGrid = document.querySelector(".workspace-grid");
+  if (btnToggleSidebar && wsGrid) {
+    const applySidebarState = (collapsed) => {
+      wsGrid.classList.toggle("sidebar-collapsed", collapsed);
+      btnToggleSidebar.classList.toggle("collapsed", collapsed);
+      btnToggleSidebar.textContent = collapsed ? "▶ 側欄" : "◀ 側欄";
+      try { localStorage.setItem("stemforge_sidebar_collapsed", collapsed ? "1" : "0"); } catch {}
+      setTimeout(() => {
+        if (window.stemForgeApp && Array.isArray(window.stemForgeApp.tracks)) {
+          for (const t of window.stemForgeApp.tracks) {
+            try { window.stemForgeApp.drawWaveform(t); } catch {}
+          }
+        }
+      }, 200);
+    };
+    try {
+      if (localStorage.getItem("stemforge_sidebar_collapsed") === "1") {
+        applySidebarState(true);
+      }
+    } catch {}
+    btnToggleSidebar.addEventListener("click", () => {
+      applySidebarState(!wsGrid.classList.contains("sidebar-collapsed"));
+    });
+  }
 
   // 支援工具列滑鼠滾輪直接橫向平滑滾動
   const tBar = document.querySelector(".transport-bar");

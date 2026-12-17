@@ -5158,3 +5158,418 @@ body.tool-mode-drag .track-waveform-wrap:active {
 
 }
 
+
+/* === STEMFORGE v2.2.2 LAPTOP ZERO-SCROLL & ZERO-SHIFT LAYOUT === */
+
+/* 1. 頂部側邊欄收合鈕 & 筆電防溢位 */
+.btn-sidebar-toggle {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #38bdf8;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.btn-sidebar-toggle:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.btn-sidebar-toggle.collapsed {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: #a855f7;
+  color: #e9d5ff;
+}
+
+.workspace-grid {
+  grid-template-columns: 330px minmax(0, 1fr);
+  transition: grid-template-columns 0.18s ease;
+}
+.workspace-grid.sidebar-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr) !important;
+}
+.workspace-grid.sidebar-collapsed .sidebar {
+  padding: 0 !important;
+  border-right: none !important;
+  overflow: hidden !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1600px) {
+  .workspace-grid {
+    grid-template-columns: 295px minmax(0, 1fr);
+  }
+  .brand h1 small {
+    display: none;
+  }
+}
+@media (max-width: 1380px) {
+  .workspace-grid {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .topbar {
+    padding: 0 12px;
+  }
+  .hw-pill {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}
+.count-pill,
+.badge-instant,
+#btnAddPrompt {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 2. Transport Bar：免橫向捲動精算 + 零位移鎖死 */
+.transport-bar {
+  padding: 5px 10px 6px 10px;
+  gap: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf8 rgba(15, 23, 42, 0.85);
+}
+.transport-bar::-webkit-scrollbar {
+  height: 8px;
+}
+.transport-bar::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.65);
+  border-radius: 999px;
+}
+.transport-bar::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+.transport-row,
+.transport-row-primary,
+.transport-row-tuning,
+.transport-row-export {
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.transport-group-left {
+  gap: 4px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.toolbar-sep {
+  margin: 0 1px;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* Row 1 固定寬度按鈕：點按零晃動 */
+.t-btn {
+  padding: 3px 7px;
+  font-size: 11px;
+  height: 26px;
+  gap: 3px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.t-play {
+  width: 60px;
+}
+.t-stop {
+  width: 56px;
+}
+.t-sm-clear {
+  width: 56px;
+}
+.t-nulltest {
+  width: 58px;
+}
+
+.metronome-control-box {
+  gap: 4px;
+  padding: 2px 6px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.metro-toggle-label {
+  gap: 3px;
+  font-size: 10.5px;
+}
+.metro-select {
+  width: 62px;
+  font-size: 10px;
+  padding: 1px 2px;
+  height: 20px;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.metro-select:disabled {
+  opacity: 0.38;
+  border-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.edit-tools-panel {
+  gap: 3px;
+  padding: 2px 5px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.edit-tool-btn {
+  padding: 2px 5px;
+  font-size: 10.5px;
+  height: 21px;
+  gap: 2px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn-tool-trim {
+  width: 76px;
+}
+.btn-trim-reset {
+  width: 22px;
+  padding: 2px 0;
+}
+.btn-trim-reset:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.nudge-step-select {
+  font-size: 10px;
+  padding: 1px 3px;
+  height: 20px;
+  width: 50px;
+}
+
+.timecode-box {
+  padding: 2px 7px;
+  font-size: 11.5px;
+  height: 26px;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Row 2：彈性滑桿 + 全標籤定寬鎖死 */
+.pitch-shift-panel,
+.tempo-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  height: 30px;
+  flex: 1 1 0%;
+  min-width: 345px;
+  max-width: 520px;
+  overflow: hidden;
+}
+.key-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.pitch-key-info,
+.tempo-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.pitch-badge-orig {
+  width: 78px;
+  text-align: center;
+  padding: 2px 4px;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+}
+.pitch-badge-target {
+  width: 56px;
+  text-align: center;
+  padding: 2px 4px;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+.tempo-badge-orig {
+  width: 76px;
+  text-align: center;
+  padding: 2px 4px;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+}
+.tempo-badge-target {
+  width: 44px;
+  text-align: center;
+  padding: 2px 3px;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.pitch-controls-row,
+.tempo-controls-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pitch-controls-row input[type="range"],
+.tempo-controls-row input[type="range"] {
+  flex: 1 1 54px;
+  width: 54px;
+  min-width: 46px;
+  max-width: 120px;
+  height: 5px;
+}
+.pitch-step-btn,
+.tempo-step-btn {
+  width: 21px;
+  height: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.pitch-value-label {
+  width: 28px;
+  min-width: 28px;
+  font-size: 10.5px;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tempo-value-label {
+  width: 48px;
+  min-width: 48px;
+  font-size: 10.5px;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.btn-pitch-apply,
+.btn-tempo-apply {
+  width: 50px;
+  padding: 3px 4px;
+  font-size: 10.5px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn-pitch-reset,
+.btn-tempo-reset {
+  width: 24px;
+  padding: 3px 0;
+  font-size: 11px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.master-fader-box {
+  gap: 5px;
+  height: 30px;
+  margin-right: 0;
+  flex: 0 1 180px;
+  min-width: 158px;
+}
+.master-fader-box label {
+  font-size: 12px;
+  cursor: default;
+}
+.master-fader-box input[type="range"] {
+  flex: 1 1 50px;
+  width: 55px;
+  min-width: 42px;
+  max-width: 90px;
+}
+.null-badge {
+  width: 92px;
+  text-align: center;
+  padding: 3px 5px;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Row 3：精簡工程與匯出列（定寬防膨脹） */
+.export-group-left,
+.export-group-right {
+  gap: 5px;
+}
+.export-actions .btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  height: 26px;
+  gap: 3px;
+  justify-content: center;
+}
+#btnExportSelectedZip {
+  min-width: 100px;
+}
+#btnExportMixdownWav,
+#btnExportMixdownMp3 {
+  min-width: 106px;
+}
+
+/* 窄筆電 (<=1380px，含 1280px 150% 縮放) 置底強制收斂，保證 0 水平捲動 */
+@media (max-width: 1380px) {
+  .transport-bar {
+    padding: 5px 8px 6px 8px;
+  }
+  .transport-row,
+  .transport-row-primary,
+  .transport-row-tuning,
+  .transport-row-export {
+    gap: 4px;
+  }
+  .transport-group-left {
+    gap: 3px;
+  }
+  .t-btn {
+    padding: 3px 4px;
+    font-size: 10.5px;
+  }
+  .t-play { width: 54px; }
+  .t-stop { width: 50px; }
+  .t-sm-clear { width: 48px; }
+  .t-nulltest { width: 50px; }
+  .metronome-control-box { padding: 2px 4px; gap: 3px; }
+  .metro-toggle-label { font-size: 10px; gap: 2px; }
+  .metro-select { width: 56px; font-size: 9.5px; }
+  .edit-tools-panel { padding: 2px 4px; gap: 2px; }
+  .edit-tool-btn { padding: 2px 4px; font-size: 10px; }
+  .btn-tool-trim { width: 66px; }
+  .nudge-step-select { width: 44px; font-size: 9.5px; }
+  .timecode-box { font-size: 10.5px; padding: 2px 5px; letter-spacing: 0; }
+}
